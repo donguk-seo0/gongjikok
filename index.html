@@ -671,6 +671,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .dots button.done{background:var(--stage-accent);border-color:var(--stage-accent);color:var(--stage-on-accent)}
 .dots button.cur{border:2px solid var(--stage-accent);color:var(--stage-accent);transform:scale(1.28);box-shadow:0 0 0 4px color-mix(in srgb,var(--stage-accent) 24%,transparent)}
 .demo-paused .dots button.cur{box-shadow:none}
+
+/* 실제 휴대폰에서는 가짜 상태바·다이내믹 아일랜드·홈 인디케이터를 숨기고 화면 전체를 앱으로 사용 */
+@media (max-width:500px){
+  html,body{height:100%;margin:0}
+  .stage{height:100dvh}
+  .phone .status-bar{height:env(safe-area-inset-top,0px);min-height:6px;padding:0;background:var(--bg)}
+  .phone.locked .status-bar{background:none}
+  .phone .status-bar>*,.phone .dynamic-island,.phone .home-indicator{display:none!important}
+  .phone{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
 </style>
 
 </head><body><div class="stage" id="stage">
